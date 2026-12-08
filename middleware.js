@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { ADMIN_COOKIE, adminSessionValue } from "./lib/adminSession";
+import { ADMIN_COOKIE, isValidAdminSession } from "./lib/adminSession";
 
-export function middleware(request) {
+export async function middleware(request) {
   const { pathname } = request.nextUrl;
 
   if (!pathname.startsWith("/admin") || pathname === "/admin/login" || pathname === "/admin/login/") {
@@ -9,7 +9,7 @@ export function middleware(request) {
   }
 
   const session = request.cookies.get(ADMIN_COOKIE)?.value;
-  if (session === adminSessionValue()) {
+  if (await isValidAdminSession(session)) {
     return NextResponse.next();
   }
 

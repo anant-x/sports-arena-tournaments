@@ -75,7 +75,7 @@ Without `DATABASE_URL`, the application can display the bundled tournament catal
 | --- | --- | --- |
 | `DATABASE_URL` | Production | PostgreSQL connection string |
 | `ADMIN_PASSWORD` | Admin console | Admin login password |
-| `ADMIN_SESSION_SECRET` | Recommended | Secret used to protect admin sessions |
+| `ADMIN_SESSION_SECRET` | Admin console | Independent, randomly generated secret used to sign expiring admin sessions |
 | `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical public URL for sharing and metadata |
 
 ### Razorpay
@@ -163,7 +163,7 @@ Configure production environment variables before deploying. Verify the admin lo
 
 ## Security Checklist
 
-- Use unique values for `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET`.
+- Set both `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` before using the admin console. There is no fallback password. Use an independent, cryptographically random session secret. Changing the signing secret invalidates existing admin sessions.
 - Keep `DATABASE_URL` and `RAZORPAY_KEY_SECRET` server-only.
 - Replace demo organizer, UPI, QR, and tournament details before launch.
 - Test payment verification and refund handling with Razorpay test mode first.
