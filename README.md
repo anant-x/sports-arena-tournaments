@@ -1,14 +1,8 @@
-<div align="center">
-
-<img src="public/assets/sports-arena-logo-v2.png" alt="Sports Arena Tournaments" width="180" />
-
 # Sports Arena Tournaments
 
 A full-stack tournament discovery, registration, live-score, payment, and administration platform built with Next.js.
 
 [Live site](https://cricket-tournament-snowy.vercel.app) · [Tournaments](https://cricket-tournament-snowy.vercel.app/tournaments) · [Live scores](https://cricket-tournament-snowy.vercel.app/live)
-
-</div>
 
 ## Overview
 
@@ -66,6 +60,12 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000).
 
 Without `DATABASE_URL`, the application can display the bundled tournament catalog and use selected demo fallbacks, but durable authentication and records require PostgreSQL.
+
+### First run
+
+1. Open [the local tournaments page](http://localhost:3000/tournaments) and open a tournament from the bundled catalog.
+2. For a persistent registration test, set `DATABASE_URL` to a development PostgreSQL database and restart the app.
+3. For payment testing, use Razorpay test credentials; without them the checkout uses its demo fallback. Keep production credentials out of local examples.
 
 ## Environment Variables
 
