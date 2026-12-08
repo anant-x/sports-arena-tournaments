@@ -7,7 +7,8 @@ export function generateStaticParams() {
   return sections.map((section) => ({ section }));
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata({ params: pendingParams }) {
+  const params = await pendingParams;
   const label = params.section
     .split("-")
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
@@ -22,7 +23,8 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function AdminSectionPage({ params }) {
+export default async function AdminSectionPage({ params: pendingParams }) {
+  const params = await pendingParams;
   if (!sections.includes(params.section)) {
     notFound();
   }

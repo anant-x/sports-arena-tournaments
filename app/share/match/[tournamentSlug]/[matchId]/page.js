@@ -5,7 +5,8 @@ import { displayTeamName, findMatchForShare, matchShareText, shareCardImageUrl, 
 
 export const dynamic = "force-dynamic";
 
-export function generateMetadata({ params }) {
+export async function generateMetadata({ params: pendingParams }) {
+  const params = await pendingParams;
   const item = findMatchForShare(params.tournamentSlug, params.matchId);
 
   if (!item) {
@@ -35,7 +36,8 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function ShareMatchPage({ params }) {
+export default async function ShareMatchPage({ params: pendingParams }) {
+  const params = await pendingParams;
   const item = findMatchForShare(params.tournamentSlug, params.matchId);
 
   if (!item) {

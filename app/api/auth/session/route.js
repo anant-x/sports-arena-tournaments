@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const token = cookies().get(SESSION_COOKIE)?.value || "";
+    const token = (await cookies()).get(SESSION_COOKIE)?.value || "";
     const user = await getUserBySessionToken(token);
 
     return NextResponse.json({

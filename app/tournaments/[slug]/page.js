@@ -12,7 +12,8 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata({ params: pendingParams }) {
+  const params = await pendingParams;
   const tournament = getTournament(params.slug);
 
   return {
@@ -20,7 +21,8 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function TournamentDetailPage({ params }) {
+export default async function TournamentDetailPage({ params: pendingParams }) {
+  const params = await pendingParams;
   const tournament = getTournament(params.slug);
 
   if (!tournament) {

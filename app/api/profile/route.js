@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const token = cookies().get(SESSION_COOKIE)?.value || "";
+    const token = (await cookies()).get(SESSION_COOKIE)?.value || "";
     const user = await getUserBySessionToken(token);
 
     if (!user) {
@@ -30,7 +30,7 @@ export async function POST(request) {
   try {
     const payload = await request.json();
     const email = String(payload.email || "").trim().toLowerCase();
-    const token = cookies().get(SESSION_COOKIE)?.value || "";
+    const token = (await cookies()).get(SESSION_COOKIE)?.value || "";
     const sessionUser = await getUserBySessionToken(token);
 
     if (!sessionUser && !email) {

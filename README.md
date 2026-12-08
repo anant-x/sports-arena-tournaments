@@ -33,8 +33,8 @@ Sports Arena supports cricket, badminton, tennis, football, and turf events. Pla
 
 | Layer | Technology |
 | --- | --- |
-| Framework | Next.js 14 App Router |
-| UI | React 18 and Tailwind CSS |
+| Framework | Next.js 16 App Router |
+| UI | React 19 and Tailwind CSS |
 | Database | PostgreSQL through the `postgres` client |
 | Authentication | Password hashing with database-backed sessions |
 | Payments | Razorpay Orders API and UPI presentation |
@@ -44,7 +44,7 @@ Sports Arena supports cricket, badminton, tennis, football, and turf events. Pla
 
 ### Requirements
 
-- Node.js 18 or later
+- Node.js 20.9 or later
 - npm
 - PostgreSQL for persistent accounts, registrations, payments, and admin data
 
@@ -85,7 +85,7 @@ Without `DATABASE_URL`, the application can display the bundled tournament catal
 | `NEXT_PUBLIC_RAZORPAY_KEY_ID` | Live payments | Public Razorpay key ID |
 | `RAZORPAY_KEY_SECRET` | Live payments | Server-only Razorpay secret |
 
-When Razorpay keys are missing, the order route returns a demo payment so the registration flow can still be exercised.
+When Razorpay keys are missing, checkout remains available as a demonstration. Demo orders and unverified UPI requests never mark a registration as paid. Enable automatic capture in Razorpay for online checkout. The app verifies the captured amount, currency and provider order before marking a registration paid. Settle any orders opened before this checkout change in the Razorpay dashboard; the old confirmation requests do not include the new signed checkout token.
 
 ### Public organizer details
 

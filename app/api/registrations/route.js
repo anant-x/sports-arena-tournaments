@@ -31,7 +31,6 @@ export async function POST(request) {
     }
 
     const registration = await createRegistration({
-      id: payload.id,
       tournamentSlug: tournament.slug,
       tournamentName: tournament.name,
       sport: tournament.sport,
@@ -52,7 +51,7 @@ export async function POST(request) {
       fee: tournament.registrationFee,
       advanceAmount: tournament.advanceAmount,
       currency: tournament.currency,
-      status: payload.status || "Advance pending"
+      status: "Advance pending"
     });
 
     await upsertUser({

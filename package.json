@@ -10,10 +10,10 @@
     "preview": "npx serve@latest out"
   },
   "dependencies": {
-    "next": "^14.2.35",
+    "next": "^16.5.1",
     "postgres": "^3.4.9",
-    "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "autoprefixer": "^10.4.20",
@@ -21,7 +21,7 @@
     "tailwindcss": "^3.4.17"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20.9.0"
   },
   "keywords": [
     "cricket",

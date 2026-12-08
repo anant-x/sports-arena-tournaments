@@ -72,34 +72,7 @@ export default function PaymentCheckout({ tournaments, paymentConfig, contact })
       }
 
       if (order.demoMode) {
-        const paymentId = `demo_pay_${Date.now()}`;
-        await fetch("/api/payments", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            id: order.paymentId,
-            tournamentSlug: tournament.slug,
-            registrationId,
-            amount: order.amount,
-            currency: order.currency,
-            providerPaymentId: paymentId,
-            status: "demo_paid",
-            mode: "demo"
-          })
-        });
-        if (registrationId) {
-          updateRegistration(registrationId, {
-            status: "Advance paid",
-            paymentId,
-            paidAmount: tournament.advanceAmount,
-            paidAt: new Date().toISOString()
-          });
-        }
-        setStatus(
-          order.databaseConfigured
-            ? "Demo payment recorded in the database. Add Razorpay keys in Vercel to collect real payments."
-            : "Demo payment marked as paid locally. Connect the database to record this centrally."
-        );
+        setStatus("Demo checkout completed. No payment was collected and the registration remains unpaid.");
         setBusy(false);
         return;
       }
@@ -132,17 +105,11 @@ export default function PaymentCheckout({ tournaments, paymentConfig, contact })
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              id: order.paymentId,
-              tournamentSlug: tournament.slug,
-              registrationId,
-              amount: order.amount,
-              currency: order.currency,
+              intent: "razorpay",
+              checkoutToken: order.checkoutToken,
               providerOrderId: paymentResponse.razorpay_order_id,
               providerPaymentId: paymentResponse.razorpay_payment_id,
-              signature: paymentResponse.razorpay_signature,
-              status: "paid",
-              mode: "live",
-              raw: paymentResponse
+              signature: paymentResponse.razorpay_signature
             })
           });
           const confirmation = await confirm.json();
@@ -209,27 +176,21 @@ export default function PaymentCheckout({ tournaments, paymentConfig, contact })
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          intent: "upi",
           tournamentSlug: tournament.slug,
-          registrationId,
-          amount: tournament.advanceAmount * 100,
-          currency: tournament.currency,
-          provider: "upi",
-          status: "upi_pending_verification",
-          mode: "upi",
-          raw: {
-            upiId: paymentConfig?.upiId || "",
-            payer: registration?.email || user?.email || ""
-          }
+          registrationId
         })
       });
       const data = await response.json();
+      if (!response.ok) {
+        setStatus(data.error || "Could not save the verification request.");
+        return;
+      }
 
       if (registrationId) {
         updateRegistration(registrationId, {
           status: "UPI verification pending",
-          paymentId: data.payment?.id,
-          paidAmount: tournament.advanceAmount,
-          paidAt: new Date().toISOString()
+          paymentId: data.payment?.id
         });
       }
 

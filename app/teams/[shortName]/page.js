@@ -11,7 +11,8 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }) {
+export async function generateMetadata({ params: pendingParams }) {
+  const params = await pendingParams;
   const team = getTeamBySlug(params.shortName);
 
   return {
@@ -19,7 +20,8 @@ export function generateMetadata({ params }) {
   };
 }
 
-export default function TeamDetailPage({ params }) {
+export default async function TeamDetailPage({ params: pendingParams }) {
+  const params = await pendingParams;
   const team = getTeamBySlug(params.shortName);
 
   if (!team) {
